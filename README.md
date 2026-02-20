@@ -1,0 +1,2 @@
+# Digital_Platform_For_Easy_Access_To_Essential_Services_eyproject
+ServiceSphere is a web-based platform designed to integrate multiple essential services such as home services, emergency support, health care, utility services, and public services into a single website. It helps users easily find and access trusted service providers while improving service availability, efficiency, and convenience for the public.

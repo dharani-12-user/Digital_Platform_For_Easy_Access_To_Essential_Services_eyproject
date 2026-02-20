@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServiceSphere</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#f4f6f9;
+scroll-behavior:smooth;
+}
+
+header{
+background:#0a1931;
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+/* ===== Logo Styling Added ===== */
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:45px;
+height:45px;
+border-radius:8px;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-weight:500;
+}
+
+nav a:hover{
+color:#ffd700;
+}
+
+button{
+background:#1f4068;
+color:white;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#16213e;
+}
+.modal-content h3 {
+  color:#0a1931;
+  margin-bottom:15px;
+}
+
+#vendorList p {
+  text-align: left;
+  margin: 10px 0;
+}
+.modal-content input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 90%;
+  margin-bottom: 10px;
+}
+
+.modal-content button {
+  width: 95%;
+  padding: 10px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+}
+
+/* ================= HERO ================= */
+.hero{
+height:80vh;
+background:url("https://images.unsplash.com/photo-1521791136064-7986c2920216") no-repeat center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:40px;
+font-weight:bold;
+animation:zoom 15s infinite alternate;
+position:relative;
+}
+
+@keyframes zoom{
+from{background-size:100%;}
+to{background-size:120%;}
+}
+
+/* ===== Attractive Search Bar ===== */
+.search-bar{
+position:absolute;
+top:40px;
+display:flex;
+gap:10px;
+background:rgba(255,255,255,0.2);
+padding:15px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+.search-bar input,
+.search-bar select{
+padding:10px;
+border-radius:8px;
+border:none;
+outline:none;
+}
+
+/* ================= SECTION ================= */
+.container{
+padding:40px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ================= MODALS ================= */
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+text-align:center;
+max-height:80vh;
+overflow:auto;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#0a1931;
+color:white;
+}
+/* ===== ADMIN PAGE STYLE ===== */
+.admin-page{
+padding:40px;
+}
+
+.admin-page h2{
+color:#0a1931;
+}
+
+.admin-card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+/* ================= POPULAR SERVICE BADGE ================= */
+
+.popular-badge{
+background:#ff4d4d;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+display:inline-block;
+margin-bottom:8px;
+}
+
+.card.popular{
+border:2px solid #ff4d4d;
+box-shadow:0 6px 15px rgba(255,77,77,0.3);
+}
+
+/* ================= COMPANY INFO ================= */
+
+.company-card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.company-card:hover{
+transform:scale(1.02);
+}
+
+.company-card h3{
+color:#0a1931;
+margin-bottom:15px;
+}
+
+.company-card button{
+margin-top:15px;
+}
+/* Booking Modal */
+#bookingModal .modal-content{
+  width: 350px;
+  text-align: center;
+}
+
+#bookingModal input{
+  padding:8px;
+  border-radius:5px;
+  border:1px solid #ccc;
+  width:90%;
+}
+</style>
+</head>
+<body>
+
+<header>
+
+<!-- ===== Logo Added Here ===== -->
+<div class="logo">
+<img src="https://cdn-icons-png.flaticon.com/512/906/906175.png">
+<h2>ServiceSphere</h2>
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#" onclick="openLogin()">Login</a>
+<a href="#" onclick="openAdmin()">Admin</a>
+<a href="#" onclick="openVendorList()">Vendor</a>
+</nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+
+<div class="search-bar">
+<select id="cityFilter">
+<option value="">Select City</option>
+<option>Chennai-T Nagar</option>
+<option>Chennai-Anna Nagar</option>
+<option>Chennai - Velachery</option>
+<option>"Chennai - Adyar"</option>
+</select>
+  <select id="serviceFilter">
+    <option value="">Select Service</option>
+    <option>Plumbing</option>
+    <option>Electrician</option>
+    <option>Cleaning</option>
+    <option>Carpenter</option>
+    <option>AC Repair</option>
+    <option>Pest Control</option>
+    <option>Doctor Consultation</option>
+    <option>Physiotherapy</option>
+    <option>Lawyer</option>
+    <option>Home Tuition</option>
+    <option>Online Course</option>
+    <option>Laptop Repair</option>
+    <option>Mobile Repair</option>
+    <!-- Add more service types as needed -->
+  </select>
+<button onclick="filterServices()">Search</button>
+</div>
+
+Book Trusted Services Instantly
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="container" id="services">
+<div class="services" id="serviceList"></div>
+</section>
+
+<!-- ================= USER LOGIN ================= -->
+<!-- ================= USER LOGIN ================= -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h3>User Login</h3>
+    <!-- Email/Password login -->
+    <input type="email" id="loginEmail" placeholder="Enter Email"><br><br>
+    <input type="password" id="loginPassword" placeholder="Enter Password"><br><br>
+    <button onclick="verifyUser()">Login</button><br><br>
+    
+    <!-- New user signup -->
+    <p>New user? <a href="#" onclick="openSignup()">Sign Up</a></p>
+
+    <button onclick="closeLogin()">Close</button>
+  </div>
+</div>
+
+<!-- ================= USER SIGNUP ================= -->
+<div class="modal" id="signupModal">
+  <div class="modal-content">
+    <h3>Create New Account</h3>
+    <input type="text" id="signupName" placeholder="Full Name"><br><br>
+    <input type="email" id="signupEmail" placeholder="Email"><br><br>
+    <input type="password" id="signupPassword" placeholder="Password"><br><br>
+    <button onclick="registerUser()">Sign Up</button><br><br>
+    <button onclick="closeSignup()">Cancel</button>
+  </div>
+</div>
+
+
+<!-- ================= ADMIN LOGIN ================= -->
+<div class="modal" id="adminModal">
+<div class="modal-content" id="adminLoginSection">
+<h3>Admin Login</h3>
+<input type="email" id="adminEmail" placeholder="Enter Email"><br><br>
+<input type="password" id="adminPassword" placeholder="Enter Password"><br><br>
+<button onclick="verifyAdmin()">Login</button><br><br>
+<button onclick="closeAdmin()">Close</button>
+</div>
+
+<div class="modal-content" id="adminDashboard" style="display:none;">
+<h3>Admin Dashboard</h3>
+<div id="adminData"></div>
+<br>
+<button onclick="adminLogout()">Logout</button>
+</div>
+</div>
+<!-- Vendor List Modal -->
+<div class="modal" id="vendorModal">
+  <div class="modal-content">
+    <h3>Vendors in T Nagar, Anna Nagar & Adyar</h3>
+    <div id="vendorList"></div>
+    <br>
+    <button onclick="closeVendorModal()">Close</button>
+  </div>
+</div>
+<!-- Booking Modal -->
+ <div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <h3>Book Service: <span id="bookingServiceName"></span></h3>
+    <label for="bookingDate">Select Date:</label><br>
+    <input type="date" id="bookingDate" min=""><br><br>
+
+    <label for="bookingTime">Select Time:</label><br>
+    <input type="time" id="bookingTime" min="06:00" max="17:00 > " <br><br>
+
+    <button onclick="confirmBooking()">Confirm Booking</button>
+    <button onclick="closeBookingModal()">Cancel</button>
+  </div>
+</div>
+<!-- ================= COMPANY INFORMATION ================= -->
+<section class="container" id="companyInfo">
+<h2>🏢 Company Information</h2>
+
+<div class="company-card">
+
+<h3>ServiceSphere Pvt Ltd</h3>
+
+<p><strong>Founded:</strong> 2026</p>
+<p><strong>Head Office:</strong> Chennai, Tamil Nadu</p>
+<p><strong>Founder:</strong> S.Nisha</p>
+
+<p id="companyDescription">
+ServiceSphere is a technology-driven service booking platform that connects
+customers with verified professionals across multiple domains including
+home services, health care, education and technical support.
+</p>
+
+<button onclick="toggleMoreInfo()">Read More</button>
+
+<div id="moreInfo" style="display:none; margin-top:15px;">
+<p>
+We focus on customer satisfaction, trusted vendors, real-time booking,
+and secure service management. Our vision is to expand across India
+and provide seamless digital service experiences.
+</p>
+
+<p><strong>Employees:</strong> 50+ Professionals</p>
+<p><strong>Service Coverage:</strong> 10+ Chennai Locations</p>
+<p><strong>Email:</strong> info@servicesphere.com</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 ServiceSphere | Smart Service Booking Platform
+</footer>
+
+<script>
+
+/* ================= USER LOGIN ================= */
+/* ================= USER LOGIN ================= */
+function openLogin(){document.getElementById("loginModal").style.display="flex";}
+function closeLogin(){document.getElementById("loginModal").style.display="none";}
+function openSignup(){document.getElementById("signupModal").style.display="flex"; closeLogin();}
+function closeSignup(){document.getElementById("signupModal").style.display="none";}
+
+// Demo user database
+let users = [
+  {name: "Demo User", email: "demo@example.com", password: "1234"}
+];
+
+// Login function
+function verifyUser(){
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const user = users.find(u => u.email === email && u.password === password);
+
+  if(user){
+    alert(`Welcome, ${user.name}! Login Successful.`);
+    closeLogin();
+  } else {
+    alert("Invalid email or password!");
+  }
+}
+
+
+// Register new user
+function registerUser(){
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+
+  if(!name || !email || !password){
+    alert("Please fill all fields!");
+    return;
+  }
+
+  // Check if email already exists
+  const exists = users.find(u => u.email === email);
+  if(exists){
+    alert("Email already registered. Try login.");
+    return;
+  }
+
+  users.push({name, email, password});
+  alert("Account created successfully! Please login.");
+  closeSignup();
+  openLogin();
+}
+
+
+/* ================= ADMIN LOGIN ================= */
+function openAdmin(){
+document.getElementById("adminModal").style.display="flex";
+}
+
+function closeAdmin(){
+document.getElementById("adminModal").style.display="none";
+}
+
+function verifyAdmin(){
+const email=document.getElementById("adminEmail").value;
+const pass=document.getElementById("adminPassword").value;
+
+if(email==="preethikag2005@gmail.com" && pass==="2810"){
+document.getElementById("adminLoginSection").style.display="none";
+document.getElementById("adminDashboard").style.display="block";
+showAdminData();
+}else{
+alert("Invalid Admin Credentials");
+}
+}
+function adminLogout(){
+document.getElementById("adminDashboard").style.display="none";
+document.getElementById("adminLoginSection").style.display="block";
+}
+// Vendor Data
+const vendors = [
+  {shop: "Chennai Plumbing Experts", owner: "Ramesh Kumar", contact: "+91 90001 11111", location: "T Nagar"},
+  {shop: "Bright Electrical Services", owner: "Suresh Balan", contact: "+91 90001 22222", location: "T Nagar"},
+  {shop: "HOUSE CLEANING CENTRE", owner: "Meena R", contact: "+91 90001 33333", location: "T Nagar"},
+  {shop: "RIVAN CLEANING CENTRE", owner: "Vikram S", contact: "+91 90001 44444", location: "T Nagar"},
+  {shop: "RMR HealthCare Clinic", owner: "Dr. Anitha", contact: "+91 90001 55555", location: "Anna Nagar"},
+  {shop: "Bright Physiotherapy Services", owner: "Arun Kumar", contact: "+91 90001 66666", location: "Anna Nagar"},
+  {shop: "Adyar Plumbing Experts", owner: "Raghu", contact: "+91 90002 11111", location: "Adyar"},
+  {shop: "Adyar Electrical Works", owner: "Nisha S", contact: "+91 90002 22222", location: "Adyar"},
+  {shop: "Adyar WoodCraft", owner: "Karthik M", contact: "+91 90003 33333", location: "Adyar"},
+];
+
+// Open vendor modal
+function openVendorList() {
+  const container = document.getElementById("vendorList");
+  container.innerHTML = ""; // Clear previous content
+
+  // Filter vendors in T Nagar, Anna Nagar, Adyar
+  const filtered = vendors.filter(v => 
+    ["T Nagar", "Anna Nagar", "Adyar"].includes(v.location)
+  );
+
+  // Display vendors
+  filtered.forEach(v => {
+    container.innerHTML += `
+      <p><strong>Shop:</strong> ${v.shop}<br>
+      <strong>Owner:</strong> ${v.owner}<br>
+      <strong>Contact:</strong> ${v.contact}<br>
+      <strong>Location:</strong> ${v.location}</p><hr>`;
+  });
+
+  document.getElementById("vendorModal").style.display = "flex";
+}
+
+// Close vendor modal
+function closeVendorModal() {
+  document.getElementById("vendorModal").style.display = "none";
+}
+
+/* ================= SERVICE MODULE ================= */
+
+const services=[
+{category:"Home",name:"Plumbing",city:"Chennai-T Nagar",shop:"Chennai Plumbing Experts",contact:"+91 90001 11111", popular:true},
+{category:"Home",name:"Electrician",city:"Chennai-T Nagar",shop:"Bright Electrical Services",contact:"+91 90001 11111"},
+{category:"Home",name:"Cleaning",city:"Chennai-T Nagar",shop:"HOUSE CLEANING CENTRE",contact:"+91 90001 11111", popular:true},
+{category:"Home",name:"Cleaning",city:"Chennai-Anna ",shop:"HOUSE CLEANING CENTRE",contact:"+91 90001 11111"},
+{category:"Home",name:"Cleaning",city:"Chennai-T Nagar",shop:"RIVAN CLEANING CENTRE",contact:"+91 90001 11111"},
+{category:"Health",name:"Doctor Consultation",city:"Chennai - Anna Nagar",shop:" RMR HealthCare Clinic",contact:"+91 90001 11111"},
+{category:"Health",name:"Physiotherapy",city:"Chennai - Anna Nagar",shop:"Bright Physiotherapy Services",contact:"+91 90001 11111",popular:true},
+{category:"Professional",name:"Lawyer",city:"Chennai-T Nagar",shop:"Crimal layer Services",contact:"+91 90001 11111"},
+{category:"Professional",name:"CA Service",city:"Chennai - Anna Nagar",shop:"Sumit Accounting Group Services",contact:"+91 90001 11111"},
+{category:"Education",name:"Home Tuition",city:"Chennai - Velachery",shop:" Sara Home Tution Centre",contact:"+91 90001 11111"},
+{category:"Education",name:"Online Course",city:"Chennai - Adyar",shop:"ProTuor Online Class",contact:"+91 93981 11111"},
+{category:"Home",name:"Carpenter",city:"Chennai-T Nagar",shop:"Tetra Carpentry Service",contact:"+91 90001 11111"},
+{category:"Health",name:"Lab Test",city:"Chennai-T Nagar",shop:"CRP Home lab service Centre",contact:"+91  90008 88888"},
+{category:"Professional",name:"Appititudes",city:"Chennai - Velachery",shop:"Brave for Education Services",contact:"+91 94321 11111"},
+{category:"Education",name:"Coding Class",city:"Chennai - Anna Nagar",shop:"Code Training Services",contact:"+91 90001 11111"},
+{category:"Professional",name:"Appititudes",city:"Chennai-T Nagar",shop:"Brave for Education Services",contact:"+91 90001 11111"},
+{category:"Technical Services",name:"Laptop Repair", city:"Chennai - velachery", shop:"OMR TechFix Solutions", contact:"+91 90007 77777", popular:true},
+{category:"Technical Services",name:"Mobile Repair", city:"Chennai - velachary", shop:"Chromepet QuickFix Mobiles", contact:"+91 90008 88888"},
+{category:"Home Services", name:"Carpenter", city:"Chennai - Velachery", shop:"Velachery WoodCraft", contact:"+91 90003 33333"},
+{category:"Home Services", name:"AC Repair", city:"Chennai -Velachery ", shop:"Adyar CoolAir Services", contact:"+91 90004 44444", popular:true},
+{category:"Home Services", name:"House Cleaning", city:"Chennai - Velachery", shop:"Porur Sparkle Cleaning", contact:"+91 90005 55555"},
+{category:"Home Services", name:"Pest Control", city:"Chennai - Velachery", shop:"Tambaram Pest Solutions", contact:"+91 90006 66666", popular:true},
+{category:"Home Services", name:"Plumbing", city:"Chennai - Adyar", shop:"Adyar Plumbing Experts", contact:"+91 90001 11111"},
+{category:"Home Services", name:"Electrician", city:"Chennai - Adyar", shop:"Adyar Electrical Works", contact:"+91 90002 22222", popular:true},
+{category:"Home Services", name:"Carpenter", city:"Chennai - Adyar", shop:"Adyar WoodCraft", contact:"+91 90003 33333"},
+{category:"Home Services", name:"AC Repair", city:"Chennai - Adyar", shop:"Adyar CoolAir Services", contact:"+91 90004 44444"},];
+let bookings=[];
+
+function displayServices(list){
+const container=document.getElementById("serviceList");
+container.innerHTML="";
+list.forEach(service=>{
+container.innerHTML+=`
+<div class="card ${service.popular ? 'popular' : ''}">
+${service.popular ? '<div class="popular-badge">🔥 Popular</div>' : ''}
+<h3>${service.name}</h3>
+<p>Category: ${service.category}</p>
+<p><strong>Shop:</strong> ${service.shop}</p>
+<p>City: ${service.city}</p>
+<p><strong>Contact:</strong> ${service.contact}</p>
+<p>Rating: ⭐⭐⭐⭐☆</p>
+<button onclick="bookService('${service.name}')">Book Now</button>
+</div>`;
+});
+}
+displayServices(services);
+
+function filterServices() {
+  const city = document.getElementById("cityFilter").value;
+  const serviceType = document.getElementById("serviceFilter").value;
+
+  const filtered = services.filter(service =>
+    (city === "" || service.city === city) &&
+    (serviceType === "" || service.name === serviceType)
+  );
+
+  displayServices(filtered);
+}
+
+// Open booking modal
+function bookService(serviceName){
+  document.getElementById("bookingServiceName").innerText = serviceName;
+
+  // Set minimum date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById("bookingDate").setAttribute("min", today);
+
+  // Set allowed booking time (6:00 AM to 5:00 PM)
+  document.getElementById("bookingTime").setAttribute("min", "06:00");
+  document.getElementById("bookingTime").setAttribute("max", "17:00");
+
+  document.getElementById("bookingModal").style.display = "flex";
+}
+
+// Convert 24-hour time to 12-hour format
+function formatTimeToAMPM(time24) {
+    let [hour, minute] = time24.split(':').map(Number);
+    let ampm = hour >= 12 ? 'PM' : 'AM';
+    hour = hour % 12;
+    if (hour === 0) hour = 12; // midnight or noon
+    return `${hour}:${minute.toString().padStart(2, '0')} ${ampm}`;
+}
+
+// Confirm booking from modal
+function confirmBooking(){
+  const serviceName = document.getElementById("bookingServiceName").innerText;
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+
+  if(!date || !time){
+    alert("Please select both date and time!");
+    return;
+  }
+
+  // Validate time range (6:00 AM to 5:00 PM)
+  if(time < "06:00" || time > "17:00"){
+    alert("Please select a time between 6:00 AM and 5:00 PM!");
+    return;
+  }
+
+  const time12 = formatTimeToAMPM(time); // Convert to AM/PM
+
+  // Store booking
+  bookings.push({service: serviceName, date, time: time12});
+
+  alert(`Service Booked Successfully!\nDate: ${date}\nTime: ${time12}`);
+
+  // Send booking to backend
+  fetch("http://127.0.0.1:8000/", {
+      method: "POST",
+      headers: {
+          "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+          user_id: 1,
+          service_id: 1,   // keep 1 for now
+          booking_date: date,
+          booking_time: time12  // send AM/PM format
+      })
+  })
+  .then(response => response.json())
+  .then(data => {
+      console.log("Server response:", data);
+  })
+  .catch(error => {
+      console.error("Error:", error);
+  });
+
+  closeBookingModal();
+}
+
+// Close booking modal
+function closeBookingModal(){
+  document.getElementById("bookingModal").style.display = "none";
+}
+
+
+/* ================= ADMIN DATA VIEW ================= */
+/* ===== NEW ADMIN PAGE ===== */
+function showAdminPage(){
+
+document.body.innerHTML=`
+<header>
+<div class="logo">
+<img src="https://cdn-icons-png.flaticon.com/512/847/847969.png">
+<h2>ServiceSphere - Admin Panel</h2>
+</div>
+</header>
+
+<div class="admin-page">
+<h2>All Booking Data</h2>
+${generateAdminData()}
+<br>
+<button onclick="location.reload()">Back to Website</button>
+</div>
+`;
+}
+function showAdminData(){
+let dataDiv=document.getElementById("adminData");
+dataDiv.innerHTML="";
+
+if(bookings.length===0){
+dataDiv.innerHTML="<p>No bookings yet.</p>";
+return;
+}
+
+bookings.forEach((b,index)=>{
+dataDiv.innerHTML+=`
+<p><b>Booking ${index+1}</b><br>
+Service: ${b.service}<br>
+Date: ${b.date}<br>
+Time: ${b.time}</p><hr>`;
+});
+}
+/* ================= COMPANY INFO TOGGLE ================= */
+
+function toggleMoreInfo(){
+let more=document.getElementById("moreInfo");
+
+if(more.style.display==="none"){
+more.style.display="block";
+}else{
+more.style.display="none";
+}
+}
+</script>
+</body>
+</html>
